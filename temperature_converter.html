@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Temperature Converter</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#1e1e2f;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+width:300px;
+text-align:center;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+font-size:16px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+select{
+width:95%;
+padding:10px;
+margin:10px 0;
+font-size:16px;
+border-radius:8px;
+}
+
+button{
+background:#4CAF50;
+color:white;
+border:none;
+padding:10px 20px;
+margin-top:10px;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+color:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Temperature Converter</h2>
+
+<input type="number" id="temp" placeholder="Enter Temperature">
+
+<select id="unit">
+<option value="C">Celsius</option>
+<option value="F">Fahrenheit</option>
+<option value="K">Kelvin</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<div class="result" id="output"></div>
+
+</div>
+
+<script>
+
+function convertTemp(){
+
+let temp = parseFloat(document.getElementById("temp").value);
+let unit = document.getElementById("unit").value;
+let result = "";
+
+if(isNaN(temp)){
+result="Please enter a value";
+}
+else if(unit=="C"){
+let f=(temp*9/5)+32;
+let k=temp+273.15;
+result=`${temp} °C = ${f.toFixed(2)} °F | ${k.toFixed(2)} K`;
+}
+else if(unit=="F"){
+let c=(temp-32)*5/9;
+let k=c+273.15;
+result=`${temp} °F = ${c.toFixed(2)} °C | ${k.toFixed(2)} K`;
+}
+else if(unit=="K"){
+let c=temp-273.15;
+let f=(c*9/5)+32;
+result=`${temp} K = ${c.toFixed(2)} °C | ${f.toFixed(2)} °F`;
+}
+
+document.getElementById("output").innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>
